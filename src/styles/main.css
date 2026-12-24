@@ -1,0 +1,413 @@
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("../fonts/NotoSansDevanagari-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("../fonts/NotoSansDevanagari-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif Devanagari";
+  src: url("../fonts/NotoSerifDevanagari-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif Devanagari";
+  src: url("../fonts/NotoSerifDevanagari-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif";
+  src: url("../fonts/NotoSerif-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("../fonts/NotoSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --ink: #2c1810;
+  --ink-soft: #5a3b2a;
+  --parchment: #f3e6c8;
+  --parchment-deep: #e6d2a8;
+  --vermillion: #b33a2b;
+  --gold: #c9a227;
+  --indigo: #2c3d6b;
+  --stone: #8a6a45;
+  --card: rgba(255, 248, 232, 0.92);
+  --shadow: 0 18px 50px rgba(44, 24, 16, 0.28);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #3a2418;
+  color: var(--ink);
+  font-family: "Noto Sans", "Noto Sans Devanagari", sans-serif;
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#ui > * {
+  pointer-events: auto;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+}
+
+.panel {
+  width: min(920px, 100%);
+  max-height: min(96vh, 920px);
+  overflow: auto;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 238, 0.96), rgba(243, 230, 200, 0.94)),
+    repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(138, 106, 69, 0.05) 28px);
+  border: 2px solid #8a6a45;
+  box-shadow:
+    var(--shadow),
+    inset 0 0 0 6px rgba(201, 162, 39, 0.18);
+  border-radius: var(--radius);
+  padding: 22px 22px 18px;
+}
+
+.kicker {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--vermillion);
+  margin: 0 0 6px;
+}
+
+.kicker.sa,
+.world-sa {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.95rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Noto Serif Devanagari", "Noto Serif", serif;
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+}
+
+.sa {
+  font-family: "Noto Serif Devanagari", serif;
+}
+
+.iast {
+  font-family: "Noto Serif", serif;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.lede {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid #8a6a45;
+  background: linear-gradient(#fff8ea, #ead7b0);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.btn.primary {
+  background: linear-gradient(#c4513d, #8f2d22);
+  color: #fff8ea;
+  border-color: #6e241c;
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.world-card,
+.mode-card,
+.word-card,
+.skin-card {
+  border: 1px solid rgba(138, 106, 69, 0.45);
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(255, 250, 238, 0.8);
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.world-card[disabled],
+.skin-card[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.world-card h3,
+.mode-card h3 {
+  font-size: 1.05rem;
+}
+
+.meter {
+  height: 8px;
+  background: rgba(138, 106, 69, 0.2);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.meter > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--vermillion), var(--gold));
+}
+
+.hud {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.hud-card {
+  pointer-events: auto;
+  background: rgba(255, 248, 232, 0.88);
+  border: 1px solid #8a6a45;
+  border-radius: 14px;
+  padding: 8px 12px;
+  min-width: 140px;
+}
+
+.picture {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  background: #fff8ea;
+  border: 1px solid #c4a574;
+  border-radius: 10px;
+}
+
+.placeholder {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid #c4a574;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(201, 162, 39, 0.28), transparent 46%),
+    linear-gradient(#fff8ea, #f0ddb8);
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: 1.4rem;
+}
+
+.placeholder.manuscript {
+  gap: 0;
+  line-height: 1;
+}
+
+.placeholder.manuscript span {
+  font-size: 0.7rem;
+  color: var(--vermillion);
+}
+
+.placeholder.manuscript strong {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.overlay-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(44, 24, 16, 0.35);
+  padding: 16px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.word-card .stars {
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.varnamala {
+  display: grid;
+  gap: 8px;
+}
+
+.varnamala .line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ak {
+  min-width: 42px;
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c4a574;
+  border-radius: 8px;
+  background: #fff8ea;
+  font-family: "Noto Sans Devanagari", sans-serif;
+  font-size: 1.2rem;
+}
+
+.footer-note {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.footer-note a {
+  color: var(--vermillion);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+}
+
+.world-card.correct {
+  outline: 3px solid #3f7a62;
+  background: #e7f2d8;
+}
+
+.world-card.wrong {
+  outline: 3px solid var(--vermillion);
+  background: #f6ddd6;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.settings label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .panel {
+    padding: 16px;
+    max-height: 94vh;
+  }
+
+  .hud {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .hud-card {
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: 0.85rem;
+  }
+
+  .hud .btn {
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+
+  .picture,
+  .placeholder {
+    width: 56px;
+    height: 56px;
+  }
+
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
