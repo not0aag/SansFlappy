@@ -1,0 +1,7 @@
+dist
+node_modules
+coverage
+public
+data/lexicon.json
+data/fixes-report.json
+package-lock.json

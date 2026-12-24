@@ -1,0 +1,206 @@
+import type { CategoryLabel, WorldDef } from "./schema";
+
+export const CATEGORY_LABELS: Record<string, CategoryLabel> = {
+  birthSign: { en: "Zodiac signs", sa: "राशिचक्रम्" },
+  individualType: { en: "People", sa: "जनाः" },
+  occupation: { en: "Occupations", sa: "वृत्तयः" },
+  profession: { en: "Professions", sa: "व्यवसायाः" },
+  roles: { en: "Roles", sa: "भूमिकाः" },
+  palaceOccupations: { en: "Palace occupations", sa: "राजसेवकाः" },
+  artists: { en: "Artists", sa: "कलाकाराः" },
+  servies: { en: "Services", sa: "सेवाः" },
+  houseHold: { en: "Household", sa: "गृहस्थाः" },
+  bodyParts: { en: "Body parts", sa: "अङ्गानि" },
+  utilities: { en: "Utilities", sa: "उपकरणानि" },
+  places: { en: "Places", sa: "स्थानानि" },
+  idols: { en: "Sacred images", sa: "विग्रहाः" },
+  transportation: { en: "Transport", sa: "वाहनानि" },
+  animalBodyParts: { en: "Animal body parts", sa: "पश्वङ्गानि" },
+  animals: { en: "Animals", sa: "पशवः" },
+  birds: { en: "Birds", sa: "पक्षिणः" },
+  reptiles: { en: "Reptiles & small creatures", sa: "सरीसृपाः" },
+  fruits: { en: "Fruits", sa: "फलानि" },
+  vegetables: { en: "Vegetables", sa: "शाकानि" },
+  spices: { en: "Spices", sa: "व्यञ्जनानि" },
+  partsOfaPlant: { en: "Parts of a plant", sa: "वनस्पत्यङ्गानि" },
+  flowers: { en: "Flowers", sa: "पुष्पाणि" },
+  plantTypes: { en: "Plant types", sa: "वनस्पतयः" },
+  landscapes: { en: "Landscapes", sa: "भूदृश्यानि" },
+  constillation: { en: "Constellations & sky", sa: "नक्षत्राणि" },
+  dressTypes: { en: "Dress", sa: "वस्त्राणि" },
+  cosmetics: { en: "Cosmetics", sa: "प्रसाधनानि" },
+  rooms: { en: "Rooms", sa: "कोष्ठाः" },
+  buildingMaterials: { en: "Building materials", sa: "निर्माणद्रव्याणि" },
+  accessories: { en: "Accessories", sa: "आभूषणानि" },
+  farming: { en: "Farming", sa: "कृषिः" },
+  electronics: { en: "Electronics", sa: "विद्युदुपकरणानि" },
+  directions: { en: "Directions", sa: "दिशः" },
+  utils: { en: "Everyday measures", sa: "मात्राः" },
+  shapes: { en: "Shapes", sa: "आकाराः" },
+  equipments: { en: "Equipment", sa: "साधनानि" },
+  astrology: { en: "Astrology", sa: "ज्योतिषम्" },
+};
+
+export const WORLDS: WorldDef[] = [
+  {
+    id: "living",
+    name: { en: "Living Beings", sa: "प्राणिलोकः" },
+    blurb: "Animals, birds, reptiles, and the people who share the road.",
+    categories: ["animals", "birds", "reptiles", "animalBodyParts", "individualType"],
+    palette: {
+      skyTop: "#cfe8c4",
+      skyBottom: "#f3e6c4",
+      ground: "#6b8f4e",
+      accent: "#c45c26",
+      pillar: "#8a6a45",
+      mist: "#e7f2d8",
+    },
+  },
+  {
+    id: "home",
+    name: { en: "Home & Daily Life", sa: "गृहजीवनम्" },
+    blurb: "Rooms, dress, cosmetics, and the objects of a household.",
+    categories: [
+      "houseHold",
+      "rooms",
+      "dressTypes",
+      "cosmetics",
+      "accessories",
+      "utilities",
+      "buildingMaterials",
+    ],
+    palette: {
+      skyTop: "#f0d3b0",
+      skyBottom: "#f7ead4",
+      ground: "#a56b45",
+      accent: "#8b3a2a",
+      pillar: "#7a4e32",
+      mist: "#f6e4cc",
+    },
+  },
+  {
+    id: "nature",
+    name: { en: "Nature", sa: "प्रकृतिः" },
+    blurb: "Landscapes, plants, flowers, fruits, and the farmer's year.",
+    categories: [
+      "landscapes",
+      "partsOfaPlant",
+      "flowers",
+      "fruits",
+      "vegetables",
+      "spices",
+      "plantTypes",
+      "farming",
+    ],
+    palette: {
+      skyTop: "#b9ddd4",
+      skyBottom: "#f4e7c8",
+      ground: "#3f7a62",
+      accent: "#d46a8a",
+      pillar: "#5d7a58",
+      mist: "#dcefe6",
+    },
+  },
+  {
+    id: "sky",
+    name: { en: "Sky & Stars", sa: "आकाशमण्डलम्" },
+    blurb: "Zodiac signs, constellations, and the language of jyotiṣa.",
+    categories: ["birthSign", "constillation", "astrology"],
+    palette: {
+      skyTop: "#1c2748",
+      skyBottom: "#3d4f7a",
+      ground: "#2a3358",
+      accent: "#e0c36a",
+      pillar: "#4a5578",
+      mist: "#2a355c",
+    },
+  },
+  {
+    id: "body",
+    name: { en: "The Body", sa: "शरीरम्" },
+    blurb: "Sixty names for the limbs, senses, and inner parts.",
+    categories: ["bodyParts"],
+    palette: {
+      skyTop: "#f3d2b0",
+      skyBottom: "#f8ead8",
+      ground: "#c4845a",
+      accent: "#b33a2b",
+      pillar: "#8d5a3c",
+      mist: "#f6e0cc",
+    },
+  },
+  {
+    id: "vocations",
+    name: { en: "Professions & Arts", sa: "वृत्तयः कलाश्च" },
+    blurb: "Occupations, palace roles, artists, and services.",
+    categories: ["occupation", "profession", "roles", "palaceOccupations", "artists", "servies"],
+    palette: {
+      skyTop: "#e8c9a0",
+      skyBottom: "#f6e6cc",
+      ground: "#7a3b3b",
+      accent: "#c9a227",
+      pillar: "#6e3a32",
+      mist: "#f0dcc0",
+    },
+  },
+  {
+    id: "sacred",
+    name: { en: "Sacred Places", sa: "क्षेत्राणि" },
+    blurb: "Images, dwellings, and the vehicles of a journey.",
+    categories: ["idols", "places", "transportation"],
+    palette: {
+      skyTop: "#e7d3a8",
+      skyBottom: "#f4e8d0",
+      ground: "#8a7048",
+      accent: "#b33a2b",
+      pillar: "#6f5a3a",
+      mist: "#efe0c4",
+    },
+  },
+  {
+    id: "forms",
+    name: { en: "Directions & Forms", sa: "दिशः आकाराश्च" },
+    blurb: "Near and far, shapes, and everyday measures.",
+    categories: ["directions", "shapes", "utils"],
+    palette: {
+      skyTop: "#d9e2c8",
+      skyBottom: "#f3ead4",
+      ground: "#6d7a4e",
+      accent: "#3d5a80",
+      pillar: "#6a6248",
+      mist: "#e6ecd8",
+    },
+  },
+  {
+    id: "tools",
+    name: { en: "Tools & Devices", sa: "यन्त्राणि" },
+    blurb: "Equipment and the instruments of a modern household.",
+    categories: ["electronics", "equipments"],
+    palette: {
+      skyTop: "#d5cfc4",
+      skyBottom: "#efe6d6",
+      ground: "#6a6258",
+      accent: "#b08d57",
+      pillar: "#5c564c",
+      mist: "#e4ddd2",
+    },
+  },
+];
+
+export function worldForCategory(categoryId: string): WorldDef {
+  const world = WORLDS.find((item) => item.categories.includes(categoryId));
+  if (!world) {
+    throw new Error(`No world for category ${categoryId}`);
+  }
+  return world;
+}
+
+export const SKINS = [
+  { id: "default", name: "यात्री", iast: "yātrī", unlock: "Start of the journey" },
+  { id: "garuda", name: "गरुडः", iast: "garuḍaḥ", unlock: "Collect the word गरुडः" },
+  { id: "owl", name: "उलूकः", iast: "ulūkaḥ", unlock: "Collect the word उलूकः" },
+  { id: "pigeon", name: "कपोतः", iast: "kapotaḥ", unlock: "Collect the word कपोतः" },
+  { id: "crow", name: "काकः", iast: "kākaḥ", unlock: "Collect the word काकः" },
+] as const;
+
+export type SkinId = (typeof SKINS)[number]["id"];
